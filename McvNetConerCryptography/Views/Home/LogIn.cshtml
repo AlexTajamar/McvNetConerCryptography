@@ -1,0 +1,37 @@
+﻿@model McvNetConerCryptography.Models.Usuario
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<h4>Usuario</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Index">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Password" class="control-label"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <button type="submit">Enviar</button>/>
+            </div>
+        </form>
+ 
+    </div>
+    @if (Model != null)
+    {
+        <h2>Bienvenido @Model.Nombre</h2>
+    }
+</div>
+<h2>@ViewData["MENSAJE"]</h2>
